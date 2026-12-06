@@ -426,6 +426,20 @@ releases and the AppStream metadata.
   by age while its process is alive. Add regression tests that run real
   separate instances.
 
+- Make the fullscreen button of videos work. Qt WebEngine ships with
+  fullscreen support turned off and ZapZap did not answer the page's
+  fullscreen requests, so the button of a video in a chat did nothing. Each
+  account's profile now turns it on. In the account view, the page moves into
+  a fullscreen window of its own and returns afterwards, so the account
+  sidebar and the title bar stay out of the way; a call in WhatsApp's separate
+  window goes full screen itself. Esc or F11 leaves fullscreen, as a short
+  notice says, and so does closing the fullscreen window; if the page does not
+  answer within a second, ZapZap leaves on its own. `WebView.page()` keeps
+  returning the account's page meanwhile, because Qt would otherwise hand out
+  a new page on the default profile. Translate the notice for Italian,
+  Brazilian Portuguese and Turkish, add regression tests and document the
+  manual validation.
+
 ### Removed
 
 - Remove code with no callers: `AddonsManager`, which looked for a
