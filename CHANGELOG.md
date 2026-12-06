@@ -246,6 +246,13 @@ releases and the AppStream metadata.
   #1096, #1089) and recompile their catalogs, which the translation pull
   requests left out.
 
+- Keep the update popover's hover test from failing in the full test suite.
+  The popover closes when the application stops being active, and the test
+  relied on a window left active by an earlier test; when that window went
+  away during the test's wait, the application was briefly inactive and the
+  popover closed. Adding a test to another module was enough to trigger it.
+  The test now shows and activates its own window.
+
 ### Removed
 
 - Remove code with no callers: `AddonsManager`, which looked for a
