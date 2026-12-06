@@ -94,6 +94,7 @@ class WebView(QWebEngineView):
 
     RESIZABLE_CHAT_LIST_SCRIPT_NAME = "zapzap_resizable_chat_list"
     UNREADABLE_DROP_NOTICE_MS = 6000
+    HIDE_META_AI_SCRIPT_NAME = "zapzap_hide_meta_ai"
     # Chromium gives up after restarting a request too often: when a proxy
     # keeps refusing the credentials and, per its source, after repeated
     # certificate errors. Reloading cannot help either way.
@@ -480,6 +481,44 @@ class WebView(QWebEngineView):
                 self.profile, self.RESIZABLE_CHAT_LIST_SCRIPT_NAME, source
             )
 
+    def set_hide_meta_ai_enabled(self, enabled: bool) -> None:
+        """Hide or show Meta AI in the loaded page and on reloads."""
+        if self.profile is None or self.whatsapp_page is None or self._shutting_down:
+            return
+        enabled = bool(enabled)
+        self._install_hide_meta_ai(enabled)
+        if enabled:
+            source = self._hide_meta_ai_source()
+            if source:
+                self.whatsapp_page.runJavaScript(source)
+        else:
+            self.whatsapp_page.runJavaScript(
+                "window.__zapzapHideMetaAi && "
+                "window.__zapzapHideMetaAi.setEnabled(false);"
+            )
+
+    def _install_hide_meta_ai(self, enabled: bool) -> None:
+        remove_scripts(self.profile, self.HIDE_META_AI_SCRIPT_NAME)
+        if not enabled:
+            return
+        source = self._hide_meta_ai_source()
+        if source:
+            # Before WhatsApp draws anything, so Meta AI never shows up first.
+            install_script(
+                self.profile,
+                self.HIDE_META_AI_SCRIPT_NAME,
+                source,
+                injection_point=InjectionPoint.DocumentCreation,
+            )
+
+    @staticmethod
+    def _hide_meta_ai_source() -> str:
+        try:
+            return read_script("hide_meta_ai.js")
+        except OSError:
+            logger.exception("Failed to read the Meta AI hiding script")
+            return ""
+
     @staticmethod
     def _resizable_chat_list_source() -> str:
         try:
@@ -535,6 +574,7 @@ class WebView(QWebEngineView):
         self._install_resizable_chat_list(
             AppearanceSettings().resizable_chat_list_enabled
         )
+        self._install_hide_meta_ai(AppearanceSettings().hide_meta_ai_enabled)
         self._request_initial_load()
 
     def _request_initial_load(self):
