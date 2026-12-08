@@ -5153,6 +5153,12 @@ msgstr ""
 msgid "ZapZap {latest} is available. Current version: {current}."
 msgstr ""
 
+#: zapzap/features/browser/web/web_view.py:636
+msgid ""
+"ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
+"allow access to the folder in Flatpak permissions."
+msgstr ""
+
 #: zapzap/features/settings/pages/appearance/view.py:70
 msgid "Hide Meta AI"
 msgstr ""
