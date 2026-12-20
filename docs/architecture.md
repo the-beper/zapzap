@@ -295,7 +295,9 @@ clique externo, e a navegação também o oculta.
 reinjeção/recarga via handshake WebChannel. A inicialização do botão independe
 da disponibilidade dos módulos de tema do WhatsApp. A integração procura uma
 sidebar vertical real, reutiliza cores/dimensões de ícones nativos e reinsere o
-botão após mutações do DOM. Com a opção desligada o observer não varre o DOM;
+botão após mutações do DOM. O observer só é conectado enquanto a opção está
+ligada (`setState`), pois o Blink gera um registro para toda mudança de
+classe ou estilo da página enquanto ele existe. Com a opção ligada,
 mutações dentro de `#main` (composer e mensagens) e `#side` (lista de chats)
 são ignoradas, e a sidebar encontrada é revalidada antes de nova varredura,
 evitando layout forçado a cada tecla digitada. Em containers que cortam conteúdo, pode ocupar

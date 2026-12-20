@@ -305,6 +305,16 @@ releases and the AppStream metadata.
   inserted. Cover an option inserted alone, inside a settings panel and while
   unrelated nodes are added with a regression test.
 
+- Connect the integrated account selector's page observer only while the
+  selector is enabled. The observer watches `document.documentElement` and
+  every class, style and `aria-*` change in the page, and it was created in
+  every account even though the selector is off by default and the callback
+  returned at once; Blink still built a mutation record for each change. The
+  state sent with `setState` now connects or disconnects it, and what it
+  observes while the selector is enabled is unchanged. Cover the disabled,
+  enabled and disabled-again states and the button's placement after DOM
+  changes with regression tests.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added
