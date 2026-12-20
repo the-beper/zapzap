@@ -149,6 +149,13 @@ da interface e reinício completo do processo. Configurações lidas antes da
 criação do QtWebEngine, como escala, plataforma gráfica e flags Chromium,
 normalmente exigem reinício completo.
 
+O reinício completo é um novo processo que herda o ambiente do anterior, onde
+`QTWEBENGINE_CHROMIUM_FLAGS` já contém as flags montadas por `SetupManager`.
+Para que desligar uma opção remova a flag, `SetupManager.apply()` guarda em
+`ZAPZAP_ORIGINAL_CHROMIUM_FLAGS` o valor com que o ZapZap foi iniciado (vazio
+se não havia) e, quando essa variável existe, monta as flags a partir dela em
+vez do valor herdado.
+
 ## Janela e navegador
 
 `MainWindowController`, em `zapzap.app`, compõe o navegador, configurações,

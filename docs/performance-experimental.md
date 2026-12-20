@@ -38,6 +38,20 @@ add `--disable-gpu`, set `QT_OPENGL=software`, or change the Chromium process
 model. Existing unrelated Chromium flags and ZapZap's mandatory flags remain
 in place.
 
+## How the Chromium flags are composed
+
+At every start ZapZap builds `QTWEBENGINE_CHROMIUM_FLAGS` from the flags it was
+started with, the hidden `QTWEBENGINE_CHROMIUM_FLAGS` setting and the options
+above. It keeps the value it was started with in `ZAPZAP_ORIGINAL_CHROMIUM_FLAGS`
+(empty when there was none). The restart bar starts a new process that inherits
+the environment of the old one, and that new process composes from the saved
+value, not from the flags the previous process built. Turning an option off and
+restarting from the bar therefore removes its flag without a cold start. This
+covers only the Chromium flags: the environment variables that some options
+set (`QT_OPENGL=software` for **Force software rendering**,
+`QTWEBENGINE_FORCE_USE_GBM`, `QT_ACCESSIBILITY`) are still inherited by the
+new process and go away only at a cold start.
+
 ## HTTP cache size
 
 The cache size is expressed in MiB because Qt receives a byte count calculated

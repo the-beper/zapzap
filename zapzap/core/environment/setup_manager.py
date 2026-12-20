@@ -29,6 +29,10 @@ GPU_MEMORY_BUFFER_VIDEO_FRAMES_FLAG = (
 )
 ZERO_COPY_FLAG = "--disable-zero-copy"
 SOFTWARE_VIDEO_DECODING_FLAG = "--disable-accelerated-video-decode"
+# The in-app restart starts a child that inherits the composed flags. The
+# value ZapZap was started with is kept here so each start composes from it
+# instead of treating the previous process's flags as the user's own.
+ORIGINAL_CHROMIUM_FLAGS_MARKER = "ZAPZAP_ORIGINAL_CHROMIUM_FLAGS"
 
 
 def update_chromium_flag(
@@ -153,12 +157,16 @@ class SetupManager:
         # --------------------------------------------------
         # Flags do Chromium (Qt WebEngine)
         # --------------------------------------------------
-        existing_flags = environ.get("QTWEBENGINE_CHROMIUM_FLAGS", "")
+        existing_flags = environ.get(
+            ORIGINAL_CHROMIUM_FLAGS_MARKER,
+            environ.get("QTWEBENGINE_CHROMIUM_FLAGS", ""),
+        )
         settings_flags = SettingsManager.get("QTWEBENGINE_CHROMIUM_FLAGS", "")
         if not isinstance(existing_flags, str):
             existing_flags = ""
         if not isinstance(settings_flags, str):
             settings_flags = ""
+        environ[ORIGINAL_CHROMIUM_FLAGS_MARKER] = existing_flags
 
         flags = []
 
