@@ -266,6 +266,16 @@ releases and the AppStream metadata.
   still inherited until a cold start. Add regression tests and document the
   composition.
 
+- Keep the JavaScript memory limit when the predictable GC schedule is on.
+  ZapZap passed two `--js-flags` switches to Chromium, which keeps only the
+  last one, so enabling the predictable GC schedule silently dropped
+  `--max-old-space-size` (checked on Qt WebEngine 6.11: the heap limit went
+  back to the default). All V8 flags, including those of a `--js-flags`
+  switch the user already passes, now share one switch, quoted when it holds
+  more than one flag. Flag lists are split on spaces outside double quotes,
+  so `update_chromium_flag()` and the diagnostics keep the quoted switch as
+  one flag. Add regression tests.
+
 ### Removed
 
 - Remove code with no callers: `AddonsManager`, which looked for a

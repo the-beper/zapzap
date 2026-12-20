@@ -15,6 +15,7 @@ from zapzap import __appname__, __version__
 from zapzap.core.config.settings.performance import PerformanceSettings
 from zapzap.core.config.settings_manager import SettingsManager
 from zapzap.core.environment.environment_detector import EnvironmentDetector
+from zapzap.core.environment.setup_manager import split_chromium_flags
 
 
 class RuntimeEnvironmentDebug:
@@ -95,7 +96,7 @@ class RuntimeEnvironmentDebug:
             return []
         safe = []
         valued = {"--enable-features", "--disable-features", "--force-webrtc-ip-handling-policy", "--autoplay-policy", "--use-gl", "--use-angle"}
-        for flag in value.split()[:128]:
+        for flag in split_chromium_flags(value)[:128]:
             name, separator, argument = flag.partition("=")
             if not re.fullmatch(r"--[a-z][a-z0-9-]{0,80}", name):
                 continue
