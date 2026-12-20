@@ -297,6 +297,14 @@ releases and the AppStream metadata.
   Freedesktop backend also no longer fails when a click arrives while there
   is no main window. Cover the shared path with regression tests.
 
+- Stop searching the whole WhatsApp Web page for its own theme option on every
+  DOM change. The observer that removes that option from WhatsApp's settings
+  ran `document.querySelector` over the page on each frame with mutations,
+  although the option is almost never there. It now looks only inside the
+  nodes added in each mutation record and removes the option as soon as it is
+  inserted. Cover an option inserted alone, inside a settings panel and while
+  unrelated nodes are added with a regression test.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added
