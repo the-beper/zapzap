@@ -246,6 +246,15 @@ releases and the AppStream metadata.
   #1096, #1089) and recompile their catalogs, which the translation pull
   requests left out.
 
+- Stop the compact chat list from running its layout pass on every animation
+  frame. The script copied the labels of WhatsApp's new chat button onto its
+  own compact button even when they had not changed, its own mutation observer
+  saw those writes and scheduled another pass, and each pass measured the
+  layout and walked every chat row. Attributes are now written only when their
+  value changes, and the unread markers of the rows are no longer removed and
+  set again on every pass. Add a regression test that watches a settled
+  compact list for DOM writes.
+
 ### Removed
 
 - Remove code with no callers: `AddonsManager`, which looked for a
