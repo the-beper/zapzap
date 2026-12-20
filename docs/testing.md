@@ -171,7 +171,7 @@ documente o que ele protege.
 | `test_quick_access_integration.py` | integração dos interruptores de Aparência, atualização de contas e não lidas, IDs numéricos, ações existentes, fechamento e independência da janela flutuante, modos automáticos/sob demanda, dispensa e reabertura, persistência/recuperação/bloqueio de posição, flags de manter acima e host CSR/shutdown; seletor de outras contas, sinal de atividade por página, IDs numéricos, pedidos tardios, DOM/reinserção/tema e geometria WebChannel com zoom |
 | `test_quick_access_panels_ui.py` | estrutura renderizada, decoração nativa solicitada, atualização de linhas sem recriar controles, métodos de visibilidade e coexistência do painel flutuante e do seletor integrado; popover compacto sem conta atual, ordenação por atividade e fechamento após seleção/Esc |
 | `test_qt_parameter_fallbacks.py` | escala, tema da bandeja, geometria, tipos e fail-closed do proxy global, zoom e download inválidos com autocura ou fallback restrito |
-| `test_renderer_crash_backoff.py` | espera crescente antes de recarregar depois de um crash do renderer (1, 3, 9, 27 e 81 s, depois 81 s), contagem zerada só depois de cinco minutos de página estável e não por um carregamento bem-sucedido, `WebView` usando essa espera, outro recarregamento cancelando o recarregamento pendente, carregamento falho sem encurtá-lo e um contador por conta |
+| `test_renderer_crash_backoff.py` | espera crescente antes de recarregar depois de um crash do renderer (1, 3, 9, 27 e 81 s, depois 81 s), contagem zerada só depois de cinco minutos de página estável e não por um carregamento bem-sucedido, `WebView` usando essa espera, outro recarregamento cancelando o recarregamento pendente, carregamento falho sem encurtá-lo, espera crescente (5, 10, 20, 40 e 60 s, depois 60 s) entre tentativas de um carregamento falho, zerada por um carregamento bem-sucedido, e um contador por conta |
 | `test_reporting.py` | sanitização, minimização, Markdown, fila/TTL e captura local de encerramentos inesperados |
 | `test_reporting_ui.py` | formulário em duas etapas, prévia canônica, edição, cancelamento, clipboard e abertura segura do GitHub |
 | `test_resizable_chat_list.py` | geometria do frame envolvendo o avatar, margens compactas abaixo de 200 px, restauração e escopo restrito à lista; ação compacta aplicando/salvando o mínimo, recarga, montagem tardia e redimensionamento posterior; limite de 85 px preservando alturas, avatares, cabeçalho, busca, texto e clique nativos; largura salva aplicada à coluna e à camada sobreposta, limites mínimos da lista e da conversa, alça na borda como separador focável com faixa de largura, setas, Home, End e Enter, duplo clique restaurando o padrão, alça cedendo o ponteiro a painéis sobre a borda, desativação ao vivo sem script de recarga, reinstalação sem duplicar após recarga, lista compacta estabilizada sem reescrever o DOM a cada quadro e encaminhamento às contas ativas |
@@ -565,7 +565,8 @@ Use um proxy HTTP de teste que exija usuário e senha e registre as tentativas.
    a cada 5 s.
 3. Corrija a senha, aplique e recarregue: o WhatsApp Web carrega.
 4. Desligue o proxy de teste sem mudar as configurações e recarregue: a página
-   volta a tentar a cada 5 s, como em qualquer falha de rede.
+   volta a tentar com esperas crescentes (5, 10, 20, 40 e 60 s), como em
+   qualquer falha de rede.
 
 ## Validação manual da bandeja do sistema
 

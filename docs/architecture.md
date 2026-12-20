@@ -362,7 +362,9 @@ placeholders numa única passada e `install_script()` registra o
 `qwebchannel.js` do Qt é registrado à parte (`install_web_channel()`, em
 `DocumentCreation`), antes do controlador de tema que o usa.
 
-Quando um carregamento falha, `WebView._on_load_finished` tenta de novo em 5 s.
+Quando um carregamento falha, `WebView._on_load_finished` tenta de novo depois de
+5, 10, 20, 40 e 60 s, e então a cada 60 s; um carregamento bem-sucedido reinicia
+a sequência (`LOAD_RETRY_DELAYS_MS`).
 A exceção é `net::ERR_TOO_MANY_RETRIES` (-375), que o Chromium devolve quando
 desiste de reiniciar a requisição, por exemplo porque o proxy recusa as
 credenciais a cada tentativa. O QtWebEngine informa o código em
