@@ -196,6 +196,11 @@ particular, cliques usam `_handle_account_button_click` e notificações usam o
 runtime registrado ou `update_account_notifications`; os adaptadores antigos
 de clique por página e contador por posição foram retirados por não terem
 consumidores.
+`update_account_notifications` ignora uma contagem igual à do botão da conta: o
+WhatsApp reescreve o título muito mais vezes do que a contagem muda, e só uma
+mudança atualiza a dica do botão, o ícone da bandeja e `accounts_changed`. O
+botão novo ou zerado ao desativar a conta vale 0, então a primeira contagem
+diferente de 0 sempre passa.
 Em cada entrada há no máximo uma `WebView`; desativar ou remover anula a referência
 antes da desmontagem, e encerrar/desativar novamente é uma operação neutra.
 Uma falha ao construir um perfil altera somente aquela entrada para `ERROR`,
