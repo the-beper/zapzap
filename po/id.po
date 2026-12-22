@@ -3804,7 +3804,7 @@ msgstr "Nanti saja"
 
 #: zapzap/features/browser/web/full_screen.py:37
 msgid "Press Esc to exit full screen"
-msgstr ""
+msgstr "Tekan Esc untuk keluar dari layar penuh"
 
 #: zapzap/features/browser/web/popup_window.py:65
 msgid "Manual close unavailable"
@@ -4923,3 +4923,13 @@ msgstr "Profil WhatsApp"
 #, python-brace-format
 msgid "{label}: {count} unread"
 msgstr "{label}: {count} belum dibaca"
+
+#: zapzap/features/settings/pages/appearance/view.py:70
+msgid "Hide Meta AI"
+msgstr "Sembunyikan Meta AI"
+
+#: zapzap/features/settings/pages/appearance/view.py:72
+msgid ""
+"Hide the Meta AI button in the WhatsApp Web sidebar and on the start screen."
+msgstr ""
+"Sembunyikan tombol Meta AI di bilah samping WhatsApp Web dan di layar awal."

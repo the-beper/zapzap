@@ -126,6 +126,7 @@ class QuickAccessAppearanceIntegrationTests(QtTestCase):
 
     def test_repeated_unread_count_updates_tray_panel_and_selector_once(self):
         window = self._window()
+        window.set_floating_monitoring_panel_enabled(True, persist=False)
         browser = window.browser
         page = browser.webview_for_user_id("first")
         changed = Mock()
@@ -986,7 +987,7 @@ class ThemeControllerObserverWebTests(QtTestCase):
         import json
         from pathlib import Path
         script = (Path(__file__).parents[1] /
-                  "zapzap/features/browser/web/scripts/theme_controller.js").read_text()
+                  "zapzap/features/browser/whatsapp/scripts/theme_controller.js").read_text()
         for key, value in {
             "{quick_accounts_visible}": "true" if selector_visible else "false",
             "{quick_accounts_icon}": "<svg></svg>",
