@@ -528,3 +528,17 @@ aparência.
 4. Com um vídeo em tela cheia, clique em uma notificação de mensagem da mesma
    conta e depois saia da tela cheia: a conversa e a visão da conta continuam
    funcionando.
+
+## Ocultar Meta AI
+
+Use uma sessão gráfica real com uma conta que mostre Meta AI; `offscreen` não
+comprova o que se vê.
+
+1. Ligue **Ocultar Meta AI** em **Aparência**: a entrada de Meta AI e o
+   separador acima dela somem da barra lateral, e o bloco de Meta AI some da
+   tela inicial, sem reiniciar e sem buracos entre os outros botões.
+2. Abra uma conversa e saia com Esc pelo menos dez vezes seguidas, olhando a
+   área dos blocos: o bloco de Meta AI não deve aparecer nem por um instante.
+3. Reinicie o ZapZap com a opção ligada: Meta AI não aparece nem durante o
+   carregamento.
+4. Desligue a opção: a entrada e o bloco voltam na hora. Repita com duas contas.

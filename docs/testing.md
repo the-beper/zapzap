@@ -107,6 +107,7 @@ e na seção de testes de cada área.
 - `test_full_screen.py`
 - `test_global_mute.py`
 - `test_gpu_environment.py`
+- `test_hide_meta_ai.py`
 - `test_http_cache_size.py`
 - `test_indonesian_translation.py`
 - `test_initial_setup_ui.py`
