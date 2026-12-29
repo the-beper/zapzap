@@ -173,6 +173,10 @@ releases and the AppStream metadata.
   accounts, reload, disable and enable, and a new account with regression
   tests.
 
+- Compile the Czech and Indonesian catalogs. The fullscreen notice and the
+  Hide Meta AI strings were translated in `po/cs.po` and `po/id.po` but not in
+  the distributed `.mo` files, so both languages still showed them in English.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
