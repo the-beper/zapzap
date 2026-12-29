@@ -4968,3 +4968,13 @@ msgstr "Načítání videa…"
 #: zapzap/features/browser/web/video_player.py:230
 msgid "The video could not be played."
 msgstr "Video se nepodařilo přehrát."
+
+#: zapzap/features/settings/pages/appearance/view.py:70
+msgid "Hide Meta AI"
+msgstr "Skrýt Meta AI"
+
+#: zapzap/features/settings/pages/appearance/view.py:72
+msgid ""
+"Hide the Meta AI button in the WhatsApp Web sidebar and on the start screen."
+msgstr ""
+"Skrýt tlačítko Meta AI v postranním panelu WhatsApp Web a na úvodní obrazovce."

@@ -5251,3 +5251,14 @@ msgstr "Carregando vídeo…"
 #: zapzap/features/browser/web/video_player.py:230
 msgid "The video could not be played."
 msgstr "Não foi possível reproduzir o vídeo."
+
+#: zapzap/features/settings/pages/appearance/view.py:70
+msgid "Hide Meta AI"
+msgstr "Ocultar Meta AI"
+
+#: zapzap/features/settings/pages/appearance/view.py:72
+msgid ""
+"Hide the Meta AI button in the WhatsApp Web sidebar and on the start screen."
+msgstr ""
+"Oculte o botão da Meta AI na barra lateral do WhatsApp Web e na tela "
+"inicial."
